@@ -867,6 +867,14 @@
             if (e.target.textContent === 'Exportera RF-rapport') {
                 alert('RF-rapport genererad för alla föreningar');
             }
+            if (e.target.textContent === 'Ny aktivitet') {
+                alert('Öppnar formulär för att skapa ny träning/match/möte');
+            }
+            if (e.target.classList.contains('calendar-event')) {
+                const title = e.target.textContent;
+                const time = e.target.title.split(' - ')[1];
+                alert(`${title}\nTid: ${time}\n\nI riktiga systemet: öppnas detaljvy med anmälan/närvaro`);
+            }
         });
     </script>
 </body>
