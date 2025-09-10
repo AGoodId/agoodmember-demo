@@ -75,6 +75,7 @@
             list-style: none;
             padding: 0;
             margin: 0;
+            flex-wrap: wrap;
         }
 
         .nav-tab {
@@ -82,6 +83,7 @@
             cursor: pointer;
             border-bottom: 2px solid transparent;
             transition: all 0.2s;
+            white-space: nowrap;
         }
 
         .nav-tab:hover {
@@ -120,13 +122,6 @@
             padding: 1.5rem;
             box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
             border: 1px solid #e2e8f0;
-        }
-
-        .card-header {
-            display: flex;
-            justify-content: between;
-            align-items: center;
-            margin-bottom: 1rem;
         }
 
         .card-title {
@@ -325,6 +320,284 @@
             background: #f1f5f9;
         }
 
+        /* Family View Styles */
+        .family-overview {
+            background: linear-gradient(135deg, #0046ff 0%, #0037cc 100%);
+            color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .family-members {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .family-member {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+        }
+
+        .member-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #0046ff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        .discount-highlight {
+            background: #dcfce7;
+            border: 1px solid #10b981;
+            color: #15803d;
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+
+        /* Consents Styles */
+        .consent-item {
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .consent-header {
+            display: flex;
+            justify-content: between;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .consent-status {
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            font-size: 0.875rem;
+            white-space: nowrap;
+        }
+
+        .consent-signed {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .consent-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .freja-signature {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-top: 1rem;
+            padding: 0.75rem;
+            background: #f0f9ff;
+            border: 1px solid #0284c7;
+            border-radius: 6px;
+            color: #0369a1;
+            font-size: 0.875rem;
+        }
+
+        /* Calendar Styles */
+        .calendar-container {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 2rem;
+        }
+
+        .calendar-sidebar {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            border: 1px solid #e2e8f0;
+            height: fit-content;
+        }
+
+        .calendar-main {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid #e2e8f0;
+            background: #f8fafc;
+        }
+
+        .calendar-nav {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            padding: 0.5rem;
+            border: none;
+            background: none;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+
+        .calendar-nav button:hover {
+            background: #f1f5f9;
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day-header {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            background: #f8fafc;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            color: #64748b;
+        }
+
+        .calendar-day {
+            min-height: 120px;
+            border-right: 1px solid #e2e8f0;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 0.5rem;
+            background: white;
+        }
+
+        .calendar-day.other-month {
+            background: #f8fafc;
+            color: #94a3b8;
+        }
+
+        .calendar-day.today {
+            background: #eff6ff;
+        }
+
+        .calendar-day-number {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .calendar-event {
+            background: #0046ff;
+            color: white;
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-bottom: 0.25rem;
+            cursor: pointer;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .calendar-event.training {
+            background: #10b981;
+        }
+
+        .calendar-event.meeting {
+            background: #f59e0b;
+        }
+
+        .calendar-event.match {
+            background: #ef4444;
+        }
+
+        .calendar-event.event {
+            background: #8b5cf6;
+        }
+
+        .upcoming-events {
+            margin-top: 1.5rem;
+        }
+
+        .upcoming-event {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 0.75rem;
+            border: 1px solid #e2e8f0;
+            border-radius: 6px;
+            margin-bottom: 0.5rem;
+        }
+
+        .upcoming-event-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .upcoming-event-dot.training {
+            background: #10b981;
+        }
+
+        .upcoming-event-dot.meeting {
+            background: #f59e0b;
+        }
+
+        .upcoming-event-dot.match {
+            background: #ef4444;
+        }
+
+        .upcoming-event-dot.event {
+            background: #8b5cf6;
+        }
+
+        .upcoming-event-info h4 {
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: 0.25rem;
+        }
+
+        .upcoming-event-info p {
+            font-size: 0.75rem;
+            color: #64748b;
+        }
+
+        .calendar-legend {
+            margin-bottom: 1.5rem;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 4px;
+        }
+
         /* Responsive */
         @media (max-width: 768px) {
             .dashboard-grid {
@@ -337,6 +610,22 @@
             
             .table-container {
                 overflow-x: auto;
+            }
+
+            .calendar-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .calendar-sidebar {
+                order: 2;
+            }
+            
+            .calendar-day {
+                min-height: 80px;
+            }
+            
+            .family-members {
+                grid-template-columns: 1fr;
             }
         }
 
@@ -464,7 +753,260 @@
                     </div>
                 </div>
 
-                <!-- Treasurer View -->
+                <!-- Family View -->
+                <div id="familyView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Familjen Andersson</h2>
+                    
+                    <div class="family-overview">
+                        <h3 style="margin-bottom: 1rem;">Familjeöversikt</h3>
+                        <p style="margin-bottom: 0.5rem;"><strong>Vårdnadshavare:</strong> Anna Andersson</p>
+                        <p style="margin-bottom: 0.5rem;"><strong>Antal barn:</strong> 2 aktiva medlemmar</p>
+                        <p><strong>Totala årskostnaden:</strong> 3 060 kr (efter syskonrabatt)</p>
+                    </div>
+
+                    <div class="discount-highlight">
+                        <strong>💰 Syskonrabatt aktiv!</strong><br>
+                        Ordinarie kostnad: 3 400 kr<br>
+                        Syskonrabatt (10%): -340 kr<br>
+                        <strong>Ni sparar: 340 kr per år</strong>
+                    </div>
+
+                    <div class="family-members">
+                        <div class="family-member">
+                            <div class="member-header">
+                                <div class="member-avatar">O</div>
+                                <div>
+                                    <h3>Oscar Andersson</h3>
+                                    <p style="color: #64748b;">Född 2012 • P13:2</p>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                                <div>
+                                    <strong>Medlemsavgift:</strong><br>850 kr/år
+                                </div>
+                                <div>
+                                    <strong>Träningsavgift:</strong><br>1200 kr/år
+                                </div>
+                            </div>
+                            <div style="padding: 1rem; background: #f8fafc; border-radius: 6px;">
+                                <strong>Status:</strong> <span class="status status-overdue">Avgift obetald</span><br>
+                                <strong>Närvaro:</strong> 85% senaste månaden<br>
+                                <strong>Nästa träning:</strong> Idag 17:00
+                            </div>
+                        </div>
+
+                        <div class="family-member">
+                            <div class="member-header">
+                                <div class="member-avatar">E</div>
+                                <div>
+                                    <h3>Emma Andersson</h3>
+                                    <p style="color: #64748b;">Född 2014 • F11:1</p>
+                                </div>
+                            </div>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin: 1rem 0;">
+                                <div>
+                                    <strong>Medlemsavgift:</strong><br>850 kr/år
+                                </div>
+                                <div>
+                                    <strong>Träningsavgift:</strong><br>900 kr/år
+                                </div>
+                            </div>
+                            <div style="padding: 1rem; background: #f8fafc; border-radius: 6px;">
+                                <strong>Status:</strong> <span class="status status-paid">Avgifter betalda</span><br>
+                                <strong>Närvaro:</strong> 92% senaste månaden<br>
+                                <strong>Nästa träning:</strong> Onsdag 16:30
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">Familjebetalningar 2025</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Faktura</th>
+                                    <th>Barn</th>
+                                    <th>Ordinarie</th>
+                                    <th>Rabatt</th>
+                                    <th>Att betala</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Medlemsavgift 2025</td>
+                                    <td>Oscar + Emma</td>
+                                    <td>1700 kr</td>
+                                    <td>-170 kr</td>
+                                    <td>1530 kr</td>
+                                    <td><span class="status status-overdue">Delvis betald</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Träningsavgift H1</td>
+                                    <td>Oscar + Emma</td>
+                                    <td>2100 kr</td>
+                                    <td>-170 kr</td>
+                                    <td>1930 kr</td>
+                                    <td><span class="status status-paid">Betald</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Consents View -->
+                <div id="consentsView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Samtycken & Avtal</h2>
+                    
+                    <div class="consent-item">
+                        <div class="consent-header">
+                            <div style="flex: 1;">
+                                <h3>GDPR-samtycke för medlemsregister</h3>
+                                <p style="color: #64748b; margin: 0.5rem 0;">Samtycke för behandling av personuppgifter enligt GDPR</p>
+                            </div>
+                            <div class="consent-status consent-signed">✓ Signerat</div>
+                        </div>
+                        <div class="freja-signature">
+                            🔐 Signerat med Freja eID av Anna Andersson<br>
+                            <small>2024-12-20 14:32:15 • IP: 85.24.xxx.xxx • Certifikat: SE-202412-XXXX</small>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <button class="btn btn-secondary">Visa dokument</button>
+                            <button class="btn btn-secondary">Ladda ner signerat PDF</button>
+                        </div>
+                    </div>
+
+                    <div class="consent-item">
+                        <div class="consent-header">
+                            <div style="flex: 1;">
+                                <h3>Fotopolicy och marknadsföring</h3>
+                                <p style="color: #64748b; margin: 0.5rem 0;">Samtycke för fotografering och användning i marknadsföring</p>
+                            </div>
+                            <div class="consent-status consent-signed">✓ Signerat</div>
+                        </div>
+                        <div class="freja-signature">
+                            🔐 Signerat med Freja eID av Anna Andersson<br>
+                            <small>2025-01-15 18:45:22 • IP: 85.24.xxx.xxx • Certifikat: SE-202501-XXXX</small>
+                        </div>
+                        <div style="margin-top: 1rem;">
+                            <strong>Gäller för:</strong> Oscar Andersson, Emma Andersson<br>
+                            <strong>Giltig till:</strong> 2025-12-31
+                        </div>
+                    </div>
+
+                    <div class="consent-item">
+                        <div class="consent-header">
+                            <div style="flex: 1;">
+                                <h3>Medicinsk information (P13:2)</h3>
+                                <p style="color: #64748b; margin: 0.5rem 0;">Allergier, mediciner och medicinska upplysningar för Oscar</p>
+                            </div>
+                            <div class="consent-status consent-pending">⏳ Väntar</div>
+                        </div>
+                        <p style="margin: 1rem 0; color: #dc2626;">
+                            <strong>Obs:</strong> Medicinska uppgifter måste signeras med Freja eID för att lagledarna ska få tillgång.
+                        </p>
+                        <button class="btn btn-primary">Signera med Freja eID</button>
+                    </div>
+
+                    <div style="background: #f0f9ff; border: 1px solid #0284c7; border-radius: 8px; padding: 1.5rem; margin-top: 2rem;">
+                        <h3 style="color: #0369a1; margin-bottom: 1rem;">🔒 Säkerhet med Freja eID</h3>
+                        <p style="color: #0369a1; margin-bottom: 1rem;">Alla viktiga samtycken signeras med Freja eID för maximal juridisk säkerhet:</p>
+                        <ul style="color: #0369a1; margin-left: 1.5rem;">
+                            <li>Stark identifiering enligt svensk lag</li>
+                            <li>Kryptografiska signaturer som ej kan förfalskas</li>
+                            <li>Fullständig spårbarhet och audit-logg</li>
+                            <li>Uppfyller RF:s krav på digitala samtycken</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Calendar View -->
+                <div id="calendarView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Kalender</h2>
+                    
+                    <div class="calendar-container">
+                        <div class="calendar-sidebar">
+                            <div class="calendar-legend">
+                                <h3 style="margin-bottom: 1rem; font-size: 1rem;">Typ av aktiviteter</h3>
+                                <div class="legend-item">
+                                    <div class="legend-color training" style="background: #10b981;"></div>
+                                    <span>Träningar</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color match" style="background: #ef4444;"></div>
+                                    <span>Matcher</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color meeting" style="background: #f59e0b;"></div>
+                                    <span>Möten</span>
+                                </div>
+                                <div class="legend-item">
+                                    <div class="legend-color event" style="background: #8b5cf6;"></div>
+                                    <span>Event/Läger</span>
+                                </div>
+                            </div>
+
+                            <div class="upcoming-events">
+                                <h3 style="margin-bottom: 1rem; font-size: 1rem;">Kommande aktiviteter</h3>
+                                <div class="upcoming-event">
+                                    <div class="upcoming-event-dot training"></div>
+                                    <div class="upcoming-event-info">
+                                        <h4>P13:2 Träning</h4>
+                                        <p>Idag 17:00 - Lundavallen</p>
+                                    </div>
+                                </div>
+                                <div class="upcoming-event">
+                                    <div class="upcoming-event-dot match"></div>
+                                    <div class="upcoming-event-info">
+                                        <h4>Match vs Malmö</h4>
+                                        <p>Lördag 10:00 - Bortamatch</p>
+                                    </div>
+                                </div>
+                                <div class="upcoming-event">
+                                    <div class="upcoming-event-dot meeting"></div>
+                                    <div class="upcoming-event-info">
+                                        <h4>Föräldramöte</h4>
+                                        <p>Måndag 19:00 - Klubblokalen</p>
+                                    </div>
+                                </div>
+                                <div class="upcoming-event">
+                                    <div class="upcoming-event-dot event"></div>
+                                    <div class="upcoming-event-info">
+                                        <h4>Sommarläger</h4>
+                                        <p>15-18 Juni - Tylösand</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="calendar-main">
+                            <div class="calendar-header">
+                                <div class="calendar-nav">
+                                    <button onclick="changeMonth(-1)">◀</button>
+                                    <h3 id="currentMonth">Januari 2025</h3>
+                                    <button onclick="changeMonth(1)">▶</button>
+                                </div>
+                                <div>
+                                    <button class="btn btn-primary">Ny aktivitet</button>
+                                </div>
+                            </div>
+
+                            <div class="calendar-grid">
+                                <div class="calendar-day-header">Mån</div>
+                                <div class="calendar-day-header">Tis</div>
+                                <div class="calendar-day-header">Ons</div>
+                                <div class="calendar-day-header">Tor</div>
+                                <div class="calendar-day-header">Fre</div>
+                                <div class="calendar-day-header">Lör</div>
+                                <div class="calendar-day-header">Sön</div>
+
+                                <div id="calendarDays"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Additional views for other roles would go here -->
                 <div id="treasurerView" class="view">
                     <h2 style="margin-bottom: 2rem;">Kassörens översikt - Lunds IK</h2>
                     
@@ -527,185 +1069,19 @@
                                     <td><span class="status status-pending">Väntar</span></td>
                                     <td>-</td>
                                 </tr>
-                                <tr>
-                                    <td>Lisa Berg</td>
-                                    <td>lisa@example.se</td>
-                                    <td>0 kr</td>
-                                    <td>-</td>
-                                    <td><span class="status status-paid">Betald</span></td>
-                                    <td>-</td>
-                                </tr>
                             </tbody>
                         </table>
                     </div>
                 </div>
 
-                <!-- Coach View -->
                 <div id="coachView" class="view">
-                    <h2 style="margin-bottom: 2rem;">Ledarsida - P13:2</h2>
-                    
-                    <div class="dashboard-grid">
-                        <div class="card">
-                            <div class="card-title">Aktiva spelare</div>
-                            <div class="card-value">18</div>
-                            <div class="card-trend">16 betalat avgifter</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Närvaro senaste månaden</div>
-                            <div class="card-value">78%</div>
-                            <div class="card-trend trend-up">+5% vs föregående</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Kommande träningar</div>
-                            <div class="card-value">4</div>
-                            <div class="card-trend">Nästa: Tisdag 17:00</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Event anmälda</div>
-                            <div class="card-value">12</div>
-                            <div class="card-trend">av 18 till sommarläger</div>
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 1rem;">
-                        <button class="btn btn-primary">Registrera närvaro</button>
-                        <button class="btn btn-secondary">Skicka meddelande</button>
-                        <button class="btn btn-secondary">Nytt event</button>
-                    </div>
-
-                    <div class="table-container">
-                        <div class="table-header">Laglista P13:2</div>
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Spelare</th>
-                                    <th>Födelseår</th>
-                                    <th>Vårdnadshavare</th>
-                                    <th>Telefon</th>
-                                    <th>Närvaro %</th>
-                                    <th>Status avgift</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Oscar Andersson</td>
-                                    <td>2012</td>
-                                    <td>Anna Andersson</td>
-                                    <td>070-123 45 67</td>
-                                    <td>85%</td>
-                                    <td><span class="status status-overdue">Obetald</span></td>
-                                </tr>
-                                <tr>
-                                    <td>Emil Johansson</td>
-                                    <td>2012</td>
-                                    <td>Per Johansson</td>
-                                    <td>070-234 56 78</td>
-                                    <td>92%</td>
-                                    <td><span class="status status-paid">Betald</span></td>
-                                </tr>
-                                <tr>
-                                    <td>Sofia Berg</td>
-                                    <td>2011</td>
-                                    <td>Lisa Berg</td>
-                                    <td>070-345 67 89</td>
-                                    <td>76%</td>
-                                    <td><span class="status status-paid">Betald</span></td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <h2>Ledarsida - P13:2</h2>
+                    <p>Denna vy är under utveckling...</p>
                 </div>
 
-                <!-- Federation View -->
                 <div id="federationView" class="view">
-                    <h2 style="margin-bottom: 2rem;">Förbundsöversikt - Skåne Fotboll</h2>
-                    
-                    <div class="dashboard-grid">
-                        <div class="card">
-                            <div class="card-title">Totalt antal medlemmar</div>
-                            <div class="card-value">24 582</div>
-                            <div class="card-trend trend-up">+1 247 från förra året</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Aktiva föreningar</div>
-                            <div class="card-value">187</div>
-                            <div class="card-trend">23 nya sedan jan</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Betalningsgrad</div>
-                            <div class="card-value">91,2%</div>
-                            <div class="card-trend trend-up">+3,8% vs förra året</div>
-                        </div>
-                        <div class="card">
-                            <div class="card-title">Licenser klara</div>
-                            <div class="card-value">78,4%</div>
-                            <div class="card-trend trend-down">Målet är 85%</div>
-                        </div>
-                    </div>
-
-                    <div style="margin-bottom: 1rem;">
-                        <button class="btn btn-primary">Exportera RF-rapport</button>
-                        <button class="btn btn-secondary">Skicka utskick</button>
-                        <button class="btn btn-secondary">LOK-underlag</button>
-                    </div>
-
-                    <div class="table-container">
-                        <div class="table-header">Föreningar i Skåne Fotboll</div>
-                        <table class="table">
-                            <thead>
-                                <tr>
-                                    <th>Förening</th>
-                                    <th>Ort</th>
-                                    <th>Medlemmar</th>
-                                    <th>Betalningsgrad</th>
-                                    <th>Licenser %</th>
-                                    <th>Senast aktiv</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <tr>
-                                    <td>Lunds IK</td>
-                                    <td>Lund</td>
-                                    <td>156</td>
-                                    <td>83,6%</td>
-                                    <td>92%</td>
-                                    <td>Idag</td>
-                                </tr>
-                                <tr>
-                                    <td>Malmö FF</td>
-                                    <td>Malmö</td>
-                                    <td>2 847</td>
-                                    <td>94,2%</td>
-                                    <td>88%</td>
-                                    <td>Idag</td>
-                                </tr>
-                                <tr>
-                                    <td>Helsingborgs IF</td>
-                                    <td>Helsingborg</td>
-                                    <td>1 234</td>
-                                    <td>89,5%</td>
-                                    <td>76%</td>
-                                    <td>Igår</td>
-                                </tr>
-                                <tr>
-                                    <td>FC Rosengård</td>
-                                    <td>Malmö</td>
-                                    <td>543</td>
-                                    <td>96,8%</td>
-                                    <td>95%</td>
-                                    <td>Idag</td>
-                                </tr>
-                                <tr>
-                                    <td>Trelleborgs FF</td>
-                                    <td>Trelleborg</td>
-                                    <td>298</td>
-                                    <td>81,2%</td>
-                                    <td>65%</td>
-                                    <td>3 dagar sen</td>
-                                </tr>
-                            </tbody>
-                        </table>
-                    </div>
+                    <h2>Förbundsöversikt - Skåne Fotboll</h2>
+                    <p>Denna vy är under utveckling...</p>
                 </div>
             </div>
         </main>
@@ -714,22 +1090,31 @@
     <script>
         // App State
         let currentUser = null;
+        let currentCalendarDate = new Date();
+        const monthNames = ['Januari', 'Februari', 'Mars', 'April', 'Maj', 'Juni', 
+                           'Juli', 'Augusti', 'September', 'Oktober', 'November', 'December'];
 
         // User roles and their available tabs
         const userRoles = {
             member: [
-                { id: 'memberView', label: 'Min sida', icon: '👤' }
+                { id: 'memberView', label: 'Min sida', icon: '👤' },
+                { id: 'familyView', label: 'Familjen', icon: '👨‍👩‍👧‍👦' },
+                { id: 'consentsView', label: 'Samtycken', icon: '📋' },
+                { id: 'calendarView', label: 'Kalender', icon: '📅' }
             ],
             treasurer: [
                 { id: 'treasurerView', label: 'Ekonomi', icon: '💰' },
+                { id: 'calendarView', label: 'Kalender', icon: '📅' },
                 { id: 'memberView', label: 'Min sida', icon: '👤' }
             ],
             coach: [
                 { id: 'coachView', label: 'Mitt lag', icon: '🏃‍♂️' },
+                { id: 'calendarView', label: 'Kalender', icon: '📅' },
                 { id: 'memberView', label: 'Min sida', icon: '👤' }
             ],
             federation: [
                 { id: 'federationView', label: 'Förbund', icon: '🏆' },
+                { id: 'calendarView', label: 'Kalender', icon: '📅' },
                 { id: 'treasurerView', label: 'Ekonomi', icon: '💰' }
             ]
         };
@@ -742,9 +1127,18 @@
             'admin@skane.rf.se': { name: 'Åsa Nilsson', role: 'federation', org: 'Skåne Fotboll' }
         };
 
+        // Sample calendar events
+        const calendarEvents = {
+            member: [
+                { date: '2025-01-07', title: 'P13:2 Träning', type: 'training', time: '17:00' },
+                { date: '2025-01-09', title: 'P13:2 Träning', type: 'training', time: '17:00' },
+                { date: '2025-01-11', title: 'Match vs Malmö', type: 'match', time: '10:00' },
+                { date: '2025-01-13', title: 'Föräldramöte', type: 'meeting', time: '19:00' }
+            ]
+        };
+
         // Initialize app
         document.addEventListener('DOMContentLoaded', function() {
-            // Check if user is already logged in
             const savedUser = localStorage.getItem('currentUser');
             if (savedUser) {
                 currentUser = JSON.parse(savedUser);
@@ -753,7 +1147,6 @@
                 showLoginScreen();
             }
 
-            // Login form handler
             document.getElementById('loginForm').addEventListener('submit', function(e) {
                 e.preventDefault();
                 const email = document.getElementById('emailInput').value;
@@ -761,7 +1154,6 @@
             });
         });
 
-        // Login functions
         function quickLogin(email, role) {
             login(email);
         }
@@ -782,7 +1174,6 @@
             showLoginScreen();
         }
 
-        // App display functions
         function showLoginScreen() {
             document.getElementById('loginScreen').classList.remove('hidden');
             document.getElementById('mainApp').classList.add('hidden');
@@ -818,21 +1209,17 @@
         }
 
         function showView(viewId) {
-            // Hide all views
             const views = document.querySelectorAll('.view');
             views.forEach(view => view.classList.remove('active'));
             
-            // Remove active class from all tabs
             const tabs = document.querySelectorAll('.nav-tab');
             tabs.forEach(tab => tab.classList.remove('active'));
             
-            // Show selected view
             const selectedView = document.getElementById(viewId);
             if (selectedView) {
                 selectedView.classList.add('active');
             }
             
-            // Mark corresponding tab as active
             const availableTabs = userRoles[currentUser.role] || [];
             const tabIndex = availableTabs.findIndex(tab => tab.id === viewId);
             if (tabIndex >= 0) {
@@ -840,6 +1227,10 @@
                 if (tabElements[tabIndex]) {
                     tabElements[tabIndex].classList.add('active');
                 }
+            }
+
+            if (viewId === 'calendarView') {
+                generateCalendar();
             }
         }
 
@@ -850,30 +1241,93 @@
             }
         }
 
-        // Demo interactions (you can expand these)
+        // Calendar functions
+        function generateCalendar() {
+            const year = currentCalendarDate.getFullYear();
+            const month = currentCalendarDate.getMonth();
+            
+            document.getElementById('currentMonth').textContent = `${monthNames[month]} ${year}`;
+            
+            const firstDay = new Date(year, month, 1);
+            const lastDay = new Date(year, month + 1, 0);
+            const daysInMonth = lastDay.getDate();
+            const startingDayOfWeek = (firstDay.getDay() + 6) % 7;
+            
+            const calendarDays = document.getElementById('calendarDays');
+            calendarDays.innerHTML = '';
+            
+            const prevMonth = new Date(year, month - 1, 0);
+            for (let i = startingDayOfWeek - 1; i >= 0; i--) {
+                const dayNum = prevMonth.getDate() - i;
+                const dayElement = createCalendarDay(dayNum, true, year, month - 1);
+                calendarDays.appendChild(dayElement);
+            }
+            
+            const today = new Date();
+            for (let day = 1; day <= daysInMonth; day++) {
+                const isToday = year === today.getFullYear() && 
+                               month === today.getMonth() && 
+                               day === today.getDate();
+                const dayElement = createCalendarDay(day, false, year, month, isToday);
+                calendarDays.appendChild(dayElement);
+            }
+            
+            const totalCells = calendarDays.children.length;
+            const remainingCells = 42 - totalCells;
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayElement = createCalendarDay(day, true, year, month + 1);
+                calendarDays.appendChild(dayElement);
+            }
+        }
+        
+        function createCalendarDay(dayNum, isOtherMonth, year, month, isToday = false) {
+            const dayElement = document.createElement('div');
+            dayElement.className = 'calendar-day';
+            if (isOtherMonth) dayElement.classList.add('other-month');
+            if (isToday) dayElement.classList.add('today');
+            
+            const dayNumber = document.createElement('div');
+            dayNumber.className = 'calendar-day-number';
+            dayNumber.textContent = dayNum;
+            dayElement.appendChild(dayNumber);
+            
+            if (!isOtherMonth && currentUser) {
+                const dateStr = `${year}-${String(month + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                const userEvents = calendarEvents[currentUser.role] || [];
+                const dayEvents = userEvents.filter(event => event.date === dateStr);
+                
+                dayEvents.forEach(event => {
+                    const eventElement = document.createElement('div');
+                    eventElement.className = `calendar-event ${event.type}`;
+                    eventElement.textContent = event.title;
+                    eventElement.title = `${event.title} - ${event.time}`;
+                    dayElement.appendChild(eventElement);
+                });
+            }
+            
+            return dayElement;
+        }
+        
+        function changeMonth(direction) {
+            currentCalendarDate.setMonth(currentCalendarDate.getMonth() + direction);
+            generateCalendar();
+        }
+
+        // Demo interactions
         document.addEventListener('click', function(e) {
             if (e.target.textContent === 'Betala nu') {
-                alert('I riktiga systemet: omdirigering till Swish/BankID betalning');
+                alert('I riktiga systemet: omdirigering till Swish/Freja eID betalning');
             }
-            if (e.target.textContent === 'Skicka påminnelser') {
-                alert('Påminnelser skickade till 7 medlemmar via e-post och SMS');
-            }
-            if (e.target.textContent === 'Exportera SIE') {
-                alert('SIE-fil genererad och nedladdning startad');
-            }
-            if (e.target.textContent === 'Registrera närvaro') {
-                alert('Öppnar närvaroregistrering för dagens träning');
-            }
-            if (e.target.textContent === 'Exportera RF-rapport') {
-                alert('RF-rapport genererad för alla föreningar');
-            }
-            if (e.target.textContent === 'Ny aktivitet') {
-                alert('Öppnar formulär för att skapa ny träning/match/möte');
+            if (e.target.textContent === 'Signera med Freja eID') {
+                alert('Öppnar Freja eID-app för signering av medicinska uppgifter');
             }
             if (e.target.classList.contains('calendar-event')) {
                 const title = e.target.textContent;
                 const time = e.target.title.split(' - ')[1];
                 alert(`${title}\nTid: ${time}\n\nI riktiga systemet: öppnas detaljvy med anmälan/närvaro`);
+            }
+            if (e.target.textContent === 'Ny aktivitet') {
+                alert('Öppnar formulär för att skapa ny träning/match/möte');
             }
         });
     </script>
