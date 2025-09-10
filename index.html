@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AGoodMember - Smart medlemssystem</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: #f8fafc;
+            color: #334155;
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        .header {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #0046ff;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #0046ff;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Navigation */
+        .nav {
+            background: white;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .nav-tabs {
+            display: flex;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .nav-tab {
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            transition: all 0.2s;
+        }
+
+        .nav-tab:hover {
+            background: #f8fafc;
+        }
+
+        .nav-tab.active {
+            border-bottom-color: #0046ff;
+            color: #0046ff;
+        }
+
+        /* Main Content */
+        .main {
+            padding: 2rem 0;
+        }
+
+        .view {
+            display: none;
+        }
+
+        .view.active {
+            display: block;
+        }
+
+        /* Dashboard Cards */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 8px;
+            padding: 1.5rem;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e2e8f0;
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .card-title {
+            font-size: 0.875rem;
+            color: #64748b;
+            font-weight: 500;
+            margin-bottom: 0.5rem;
+        }
+
+        .card-value {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #0f172a;
+        }
+
+        .card-trend {
+            font-size: 0.875rem;
+            margin-top: 0.5rem;
+        }
+
+        .trend-up {
+            color: #10b981;
+        }
+
+        .trend-down {
+            color: #ef4444;
+        }
+
+        /* Tables */
+        .table-container {
+            background: white;
+            border-radius: 8px;
+            border: 1px solid #e2e8f0;
+            overflow: hidden;
+        }
+
+        .table-header {
+            padding: 1rem;
+            border-bottom: 1px solid #e2e8f0;
+            font-weight: 600;
+        }
+
+        .table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .table th,
+        .table td {
+            padding: 0.75rem 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table th {
+            background: #f8fafc;
+            font-weight: 500;
+            color: #64748b;
+        }
+
+        .table tr:hover {
+            background: #f8fafc;
+        }
+
+        /* Status badges */
+        .status {
+            display: inline-block;
+            padding: 0.25rem 0.75rem;
+            border-radius: 9999px;
+            font-size: 0.75rem;
+            font-weight: 500;
+        }
+
+        .status-paid {
+            background: #dcfce7;
+            color: #15803d;
+        }
+
+        .status-pending {
+            background: #fef3c7;
+            color: #d97706;
+        }
+
+        .status-overdue {
+            background: #fee2e2;
+            color: #dc2626;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 6px;
+            font-weight: 500;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: #0046ff;
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #0037cc;
+        }
+
+        .btn-secondary {
+            background: #f8fafc;
+            color: #475569;
+            border: 1px solid #e2e8f0;
+        }
+
+        .btn-secondary:hover {
+            background: #f1f5f9;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #d1d5db;
+            border-radius: 6px;
+            font-size: 1rem;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #0046ff;
+            box-shadow: 0 0 0 3px rgba(0, 70, 255, 0.1);
+        }
+
+        /* Login Screen */
+        .login-screen {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0046ff 0%, #0037cc 100%);
+        }
+
+        .login-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+
+        .login-title {
+            text-align: center;
+            margin-bottom: 2rem;
+            font-size: 1.5rem;
+            color: #0f172a;
+        }
+
+        .demo-users {
+            margin-top: 1rem;
+            padding: 1rem;
+            background: #f8fafc;
+            border-radius: 6px;
+        }
+
+        .demo-users h4 {
+            margin-bottom: 0.5rem;
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        .demo-user {
+            display: block;
+            width: 100%;
+            margin-bottom: 0.5rem;
+            padding: 0.5rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 4px;
+            cursor: pointer;
+            text-align: left;
+        }
+
+        .demo-user:hover {
+            background: #f1f5f9;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .nav-tabs {
+                flex-wrap: wrap;
+            }
+            
+            .table-container {
+                overflow-x: auto;
+            }
+        }
+
+        .hidden {
+            display: none !important;
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Screen -->
+    <div id="loginScreen" class="login-screen">
+        <div class="login-card">
+            <div class="logo" style="text-align: center; margin-bottom: 2rem;">AGoodMember</div>
+            <h2 class="login-title">Logga in</h2>
+            
+            <form id="loginForm">
+                <div class="form-group">
+                    <label class="form-label">E-post</label>
+                    <input type="email" class="form-input" id="emailInput" placeholder="din@email.se">
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Lösenord</label>
+                    <input type="password" class="form-input" id="passwordInput" placeholder="••••••••">
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%;">Logga in</button>
+            </form>
+
+            <div class="demo-users">
+                <h4>Demo-användare (klicka för att logga in):</h4>
+                <button class="demo-user" onclick="quickLogin('anna@lundik.se', 'member')">
+                    <strong>Anna Andersson</strong> - Medlem/förälder
+                </button>
+                <button class="demo-user" onclick="quickLogin('erik@lundik.se', 'treasurer')">
+                    <strong>Erik Svensson</strong> - Kassör
+                </button>
+                <button class="demo-user" onclick="quickLogin('maria@lundik.se', 'coach')">
+                    <strong>Maria Larsson</strong> - Ledare
+                </button>
+                <button class="demo-user" onclick="quickLogin('admin@skane.rf.se', 'federation')">
+                    <strong>Åsa Nilsson</strong> - Förbund (Skåne Fotboll)
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main App -->
+    <div id="mainApp" class="hidden">
+        <!-- Header -->
+        <header class="header">
+            <div class="container">
+                <div class="header-content">
+                    <div class="logo">AGoodMember</div>
+                    <div class="user-info">
+                        <span id="currentUser">Användare</span>
+                        <div class="user-avatar" id="userAvatar">U</div>
+                        <button class="btn btn-secondary" onclick="logout()">Logga ut</button>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav">
+            <div class="container">
+                <ul class="nav-tabs" id="navTabs">
+                    <!-- Tabs will be populated by JavaScript -->
+                </ul>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main">
+            <div class="container">
+                <!-- Member View -->
+                <div id="memberView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Min sida</h2>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-title">Obetalda avgifter</div>
+                            <div class="card-value">850 kr</div>
+                            <div class="card-trend trend-down">1 faktura förfallen</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Kommande träningar</div>
+                            <div class="card-value">3</div>
+                            <div class="card-trend">Nästa: Tis 18:00</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Anmälda event</div>
+                            <div class="card-value">2</div>
+                            <div class="card-trend">Sommarläger, Cup</div>
+                        </div>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">Mina betalningar</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Faktura</th>
+                                    <th>Belopp</th>
+                                    <th>Förfallodatum</th>
+                                    <th>Status</th>
+                                    <th>Åtgärd</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Medlemsavgift 2025</td>
+                                    <td>850 kr</td>
+                                    <td>2025-01-15</td>
+                                    <td><span class="status status-overdue">Förfallen</span></td>
+                                    <td><button class="btn btn-primary">Betala nu</button></td>
+                                </tr>
+                                <tr>
+                                    <td>Träningsavgift H2</td>
+                                    <td>1200 kr</td>
+                                    <td>2024-12-01</td>
+                                    <td><span class="status status-paid">Betald</span></td>
+                                    <td><button class="btn btn-secondary">Visa kvitto</button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Treasurer View -->
+                <div id="treasurerView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Kassörens översikt - Lunds IK</h2>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-title">Totalt fakturerat</div>
+                            <div class="card-value">142 500 kr</div>
+                            <div class="card-trend trend-up">+12% vs förra månaden</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Obetalda avgifter</div>
+                            <div class="card-value">23 400 kr</div>
+                            <div class="card-trend trend-down">16 medlemmar</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Förfallna</div>
+                            <div class="card-value">8 950 kr</div>
+                            <div class="card-trend trend-down">7 medlemmar</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Betalningsgrad</div>
+                            <div class="card-value">83,6%</div>
+                            <div class="card-trend trend-up">+2,1% vs förra året</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <button class="btn btn-primary">Skicka påminnelser</button>
+                        <button class="btn btn-secondary">Exportera SIE</button>
+                        <button class="btn btn-secondary">Ny avgift</button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">Medlemmar och betalningar</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Medlem</th>
+                                    <th>E-post</th>
+                                    <th>Summa skuld</th>
+                                    <th>Förfallen</th>
+                                    <th>Status</th>
+                                    <th>Senast påmind</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Anna Andersson</td>
+                                    <td>anna@lundik.se</td>
+                                    <td>850 kr</td>
+                                    <td>2025-01-15</td>
+                                    <td><span class="status status-overdue">Förfallen</span></td>
+                                    <td>2025-01-20</td>
+                                </tr>
+                                <tr>
+                                    <td>Per Johansson</td>
+                                    <td>per@example.se</td>
+                                    <td>1200 kr</td>
+                                    <td>2025-02-01</td>
+                                    <td><span class="status status-pending">Väntar</span></td>
+                                    <td>-</td>
+                                </tr>
+                                <tr>
+                                    <td>Lisa Berg</td>
+                                    <td>lisa@example.se</td>
+                                    <td>0 kr</td>
+                                    <td>-</td>
+                                    <td><span class="status status-paid">Betald</span></td>
+                                    <td>-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Coach View -->
+                <div id="coachView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Ledarsida - P13:2</h2>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-title">Aktiva spelare</div>
+                            <div class="card-value">18</div>
+                            <div class="card-trend">16 betalat avgifter</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Närvaro senaste månaden</div>
+                            <div class="card-value">78%</div>
+                            <div class="card-trend trend-up">+5% vs föregående</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Kommande träningar</div>
+                            <div class="card-value">4</div>
+                            <div class="card-trend">Nästa: Tisdag 17:00</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Event anmälda</div>
+                            <div class="card-value">12</div>
+                            <div class="card-trend">av 18 till sommarläger</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <button class="btn btn-primary">Registrera närvaro</button>
+                        <button class="btn btn-secondary">Skicka meddelande</button>
+                        <button class="btn btn-secondary">Nytt event</button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">Laglista P13:2</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Spelare</th>
+                                    <th>Födelseår</th>
+                                    <th>Vårdnadshavare</th>
+                                    <th>Telefon</th>
+                                    <th>Närvaro %</th>
+                                    <th>Status avgift</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Oscar Andersson</td>
+                                    <td>2012</td>
+                                    <td>Anna Andersson</td>
+                                    <td>070-123 45 67</td>
+                                    <td>85%</td>
+                                    <td><span class="status status-overdue">Obetald</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Emil Johansson</td>
+                                    <td>2012</td>
+                                    <td>Per Johansson</td>
+                                    <td>070-234 56 78</td>
+                                    <td>92%</td>
+                                    <td><span class="status status-paid">Betald</span></td>
+                                </tr>
+                                <tr>
+                                    <td>Sofia Berg</td>
+                                    <td>2011</td>
+                                    <td>Lisa Berg</td>
+                                    <td>070-345 67 89</td>
+                                    <td>76%</td>
+                                    <td><span class="status status-paid">Betald</span></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Federation View -->
+                <div id="federationView" class="view">
+                    <h2 style="margin-bottom: 2rem;">Förbundsöversikt - Skåne Fotboll</h2>
+                    
+                    <div class="dashboard-grid">
+                        <div class="card">
+                            <div class="card-title">Totalt antal medlemmar</div>
+                            <div class="card-value">24 582</div>
+                            <div class="card-trend trend-up">+1 247 från förra året</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Aktiva föreningar</div>
+                            <div class="card-value">187</div>
+                            <div class="card-trend">23 nya sedan jan</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Betalningsgrad</div>
+                            <div class="card-value">91,2%</div>
+                            <div class="card-trend trend-up">+3,8% vs förra året</div>
+                        </div>
+                        <div class="card">
+                            <div class="card-title">Licenser klara</div>
+                            <div class="card-value">78,4%</div>
+                            <div class="card-trend trend-down">Målet är 85%</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 1rem;">
+                        <button class="btn btn-primary">Exportera RF-rapport</button>
+                        <button class="btn btn-secondary">Skicka utskick</button>
+                        <button class="btn btn-secondary">LOK-underlag</button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">Föreningar i Skåne Fotboll</div>
+                        <table class="table">
+                            <thead>
+                                <tr>
+                                    <th>Förening</th>
+                                    <th>Ort</th>
+                                    <th>Medlemmar</th>
+                                    <th>Betalningsgrad</th>
+                                    <th>Licenser %</th>
+                                    <th>Senast aktiv</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Lunds IK</td>
+                                    <td>Lund</td>
+                                    <td>156</td>
+                                    <td>83,6%</td>
+                                    <td>92%</td>
+                                    <td>Idag</td>
+                                </tr>
+                                <tr>
+                                    <td>Malmö FF</td>
+                                    <td>Malmö</td>
+                                    <td>2 847</td>
+                                    <td>94,2%</td>
+                                    <td>88%</td>
+                                    <td>Idag</td>
+                                </tr>
+                                <tr>
+                                    <td>Helsingborgs IF</td>
+                                    <td>Helsingborg</td>
+                                    <td>1 234</td>
+                                    <td>89,5%</td>
+                                    <td>76%</td>
+                                    <td>Igår</td>
+                                </tr>
+                                <tr>
+                                    <td>FC Rosengård</td>
+                                    <td>Malmö</td>
+                                    <td>543</td>
+                                    <td>96,8%</td>
+                                    <td>95%</td>
+                                    <td>Idag</td>
+                                </tr>
+                                <tr>
+                                    <td>Trelleborgs FF</td>
+                                    <td>Trelleborg</td>
+                                    <td>298</td>
+                                    <td>81,2%</td>
+                                    <td>65%</td>
+                                    <td>3 dagar sen</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // App State
+        let currentUser = null;
+
+        // User roles and their available tabs
+        const userRoles = {
+            member: [
+                { id: 'memberView', label: 'Min sida', icon: '👤' }
+            ],
+            treasurer: [
+                { id: 'treasurerView', label: 'Ekonomi', icon: '💰' },
+                { id: 'memberView', label: 'Min sida', icon: '👤' }
+            ],
+            coach: [
+                { id: 'coachView', label: 'Mitt lag', icon: '🏃‍♂️' },
+                { id: 'memberView', label: 'Min sida', icon: '👤' }
+            ],
+            federation: [
+                { id: 'federationView', label: 'Förbund', icon: '🏆' },
+                { id: 'treasurerView', label: 'Ekonomi', icon: '💰' }
+            ]
+        };
+
+        // Demo users
+        const demoUsers = {
+            'anna@lundik.se': { name: 'Anna Andersson', role: 'member', org: 'Lunds IK' },
+            'erik@lundik.se': { name: 'Erik Svensson', role: 'treasurer', org: 'Lunds IK' },
+            'maria@lundik.se': { name: 'Maria Larsson', role: 'coach', org: 'Lunds IK' },
+            'admin@skane.rf.se': { name: 'Åsa Nilsson', role: 'federation', org: 'Skåne Fotboll' }
+        };
+
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user is already logged in
+            const savedUser = localStorage.getItem('currentUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showMainApp();
+            } else {
+                showLoginScreen();
+            }
+
+            // Login form handler
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                const email = document.getElementById('emailInput').value;
+                login(email);
+            });
+        });
+
+        // Login functions
+        function quickLogin(email, role) {
+            login(email);
+        }
+
+        function login(email) {
+            if (demoUsers[email]) {
+                currentUser = demoUsers[email];
+                localStorage.setItem('currentUser', JSON.stringify(currentUser));
+                showMainApp();
+            } else {
+                alert('Användaren finns inte i demon. Använd en av demo-användarna.');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentUser');
+            showLoginScreen();
+        }
+
+        // App display functions
+        function showLoginScreen() {
+            document.getElementById('loginScreen').classList.remove('hidden');
+            document.getElementById('mainApp').classList.add('hidden');
+        }
+
+        function showMainApp() {
+            document.getElementById('loginScreen').classList.add('hidden');
+            document.getElementById('mainApp').classList.remove('hidden');
+            
+            setupHeader();
+            setupNavigation();
+            showFirstAvailableView();
+        }
+
+        function setupHeader() {
+            document.getElementById('currentUser').textContent = currentUser.name + ' - ' + currentUser.org;
+            document.getElementById('userAvatar').textContent = currentUser.name.charAt(0);
+        }
+
+        function setupNavigation() {
+            const navTabs = document.getElementById('navTabs');
+            const availableTabs = userRoles[currentUser.role] || [];
+            
+            navTabs.innerHTML = '';
+            
+            availableTabs.forEach(tab => {
+                const li = document.createElement('li');
+                li.className = 'nav-tab';
+                li.innerHTML = tab.icon + ' ' + tab.label;
+                li.onclick = () => showView(tab.id);
+                navTabs.appendChild(li);
+            });
+        }
+
+        function showView(viewId) {
+            // Hide all views
+            const views = document.querySelectorAll('.view');
+            views.forEach(view => view.classList.remove('active'));
+            
+            // Remove active class from all tabs
+            const tabs = document.querySelectorAll('.nav-tab');
+            tabs.forEach(tab => tab.classList.remove('active'));
+            
+            // Show selected view
+            const selectedView = document.getElementById(viewId);
+            if (selectedView) {
+                selectedView.classList.add('active');
+            }
+            
+            // Mark corresponding tab as active
+            const availableTabs = userRoles[currentUser.role] || [];
+            const tabIndex = availableTabs.findIndex(tab => tab.id === viewId);
+            if (tabIndex >= 0) {
+                const tabElements = document.querySelectorAll('.nav-tab');
+                if (tabElements[tabIndex]) {
+                    tabElements[tabIndex].classList.add('active');
+                }
+            }
+        }
+
+        function showFirstAvailableView() {
+            const availableTabs = userRoles[currentUser.role] || [];
+            if (availableTabs.length > 0) {
+                showView(availableTabs[0].id);
+            }
+        }
+
+        // Demo interactions (you can expand these)
+        document.addEventListener('click', function(e) {
+            if (e.target.textContent === 'Betala nu') {
+                alert('I riktiga systemet: omdirigering till Swish/BankID betalning');
+            }
+            if (e.target.textContent === 'Skicka påminnelser') {
+                alert('Påminnelser skickade till 7 medlemmar via e-post och SMS');
+            }
+            if (e.target.textContent === 'Exportera SIE') {
+                alert('SIE-fil genererad och nedladdning startad');
+            }
+            if (e.target.textContent === 'Registrera närvaro') {
+                alert('Öppnar närvaroregistrering för dagens träning');
+            }
+            if (e.target.textContent === 'Exportera RF-rapport') {
+                alert('RF-rapport genererad för alla föreningar');
+            }
+        });
+    </script>
+</body>
+</html>
